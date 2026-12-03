@@ -5,56 +5,68 @@ export async function GET(request: NextRequest) {
     const state = request.nextUrl.searchParams.get("state");
 
     const savedState = request.cookies.get("oauth_state")?.value;
+
     if (!code || !state || state !== savedState) {
-        return NextResponse.redirect(new URL("/?error=invalid_oauth", request.url));
+        return NextResponse.redirect(   new URL("/?error=invalid_oauth", request.url));
     }
 
-    const tokenResponse = await fetch(
-        "https://github.com/login/oauth/access_token",
+    // Exchange authorization code for access token
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token",
         {
             method: "POST",
             headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
+                "Content-Type": "application/x-www-form-urlencoded",
             },
-            body: JSON.stringify({
-                client_id: process.env.GITHUB_CLIENT_ID,
-                client_secret: process.env.GITHUB_CLIENT_SECRET,
+            body: new URLSearchParams({
+                client_id: process.env.GOOGLE_CLIENT_ID!,
+                client_secret: process.env.GOOGLE_CLIENT_SECRET!,
                 code: code,
-                redirect_url: process.env.GITHUB_REDIRECT_URI,
+                redirect_uri: process.env.GOOGLE_REDIRECT_URI!,
+                grant_type: "authorization_code",
             }),
         }
     );
 
     const tokenData = await tokenResponse.json();
 
-    if (!tokenData.access_token) {
+    if (!tokenResponse.ok || !tokenData.access_token) {
         return NextResponse.redirect(new URL("/?error=invalid_token", request.url));
     }
 
-    const userResponse = await fetch("https://api.github.com/user", {
-        headers: {
-            Authorization: `Bearer ${tokenData.access_token}`,
-            Accept: "application/vnd.github+json",
-        },
-    });
+    // Get Google user information
+    const userResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo",
+        {
+            headers: {
+                Authorization: `Bearer ${tokenData.access_token}`,
+            },
+        }
+    );
+
+    if (!userResponse.ok) {
+        return NextResponse.redirect(new URL("/?error=invalid_user", request.url)
+        );
+    }
 
     const userData = await userResponse.json();
-    const response = NextResponse.redirect(new URL("/profile", request.url));
+    const response = NextResponse.redirect(new URL("/profile", request.url)
+    );
 
     response.cookies.delete("oauth_state");
 
-    response.cookies.set("github_user", JSON.stringify({
-        name: userData.name,
-        login: userData.login,
-        avatar_url: userData.avatar_url,
-    }), {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/",
-        maxAge: 3600,
-    });
+    response.cookies.set("google_user", JSON.stringify({
+            id: userData.sub,
+            name: userData.name,
+            email: userData.email,
+            picture: userData.picture,
+        }),
+        {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+            maxAge: 3600,
+        }
+    );
 
     return response;
 }
