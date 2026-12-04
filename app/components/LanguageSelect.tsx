@@ -9,7 +9,7 @@ the new choice through onChange, so the Translate button knows which language to
 import styled from "styled-components";
 import type { Language } from "../interfaces/Language";
 
-// initializing languages supported by DeepL as targets, using DeepL's own codes
+// initializing languages supported by DeepL as targets, using DeepL's codes
 const LANGUAGES: Language[] = [
     { code: "AR", name: "Arabic" },
     { code: "ZH", name: "Chinese" },
