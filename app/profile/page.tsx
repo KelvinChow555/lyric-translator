@@ -4,15 +4,19 @@ import "./profile.css";
 export const instant = false;
 
 export default async function Profile() {
+    //reads the cookies
     const cookieStore = await cookies();
     const userCookie = cookieStore.get('google_user')?.value;
 
+    //check if logged in, if not redirect to homepage login
     if (!userCookie) {
         redirect('/');
     }
 
+    //convert cookies to object because earlier was made into string
     const user = JSON.parse(userCookie);
 
+    //simple display of user info
     return (
         <main className = "profile-page">
             <div className = "profile-card">
