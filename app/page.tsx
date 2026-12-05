@@ -1,15 +1,30 @@
 import "./page.css";
+import { cookies } from "next/headers";
+import Translator from "./components/Translator";
 
 export default function Home() {
+    const cookieStore = await cookies();
+    const userCookie = cookieStore.get("google_user")?.value;
+
+    //if user is noy logged in, show the login page
+    if (!userCookie) {
+        return (
+            <main className="home-page">
+                <div className="home-card">
+                    <h1>Music Translator</h1>
+
+                    <p>Translate your favorite songs into different languages.</p>
+
+                    <a href="/api/auth/login" className="login-button">Login with Google</a>
+                </div>
+            </main>
+        );
+    }
+
+    //if logged in, show the translator home page
     return (
-        <main className = "home-page">
-            <div className = "home-card">
-                <h1>Music Translator</h1>
-
-                <p>Translate your favorite songs into different languages.</p>
-
-                <a href="/api/auth/login" className = "login-button">Login with Google</a>
-            </div>
+        <main className="home-page">
+            <Translator/>
         </main>
     );
 }

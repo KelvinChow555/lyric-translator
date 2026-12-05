@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
 
     //prepare for redirect and then delete cookies of temporary oauth state
     const userData = await userResponse.json();
-    const response = NextResponse.redirect(new URL("/profile", request.url)
+    const response = NextResponse.redirect(new URL("/profile", request.url) //change to "/" later that way we redirect to translator rather than profile page
     );
 
     response.cookies.delete("oauth_state");
