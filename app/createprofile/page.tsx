@@ -1,6 +1,6 @@
 //done by Qifan Zhou, page to create user profile
 "use client"
-import{ProfileSignUpForm} from "@/components/profile/ProfileSignUpForm";
+import{ProfileSignUpForm} from "@/app/components/profile/ProfileSignUpForm";
 import{useRouter} from "next/navigation";
 export default function CreateProfilePage() {
     const router = useRouter();

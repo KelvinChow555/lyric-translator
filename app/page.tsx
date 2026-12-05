@@ -1,5 +1,6 @@
 import "./page.css";
 import { cookies } from "next/headers";
+import LyricTranslator from "@/app/components/LyricTranslator";
 //import Translator from "./components/Translator";
 
 export default async function Home() {
@@ -24,7 +25,7 @@ export default async function Home() {
     //if logged in, show the translator home page
     return (
         <main className="home-page">
-            <Translator/>
+            <LyricTranslator/>
         </main>
     );
 }
