@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import "./profile.css";
+import Library from "@/app/components/Library";
 export const instant = false;
 
 export default async function Profile() {
@@ -30,6 +31,7 @@ export default async function Profile() {
                 />
 
                 <p className = "profile-email">Email: {user.email}</p>
+                <Library />
 
                 <h2 className = "profile-title">Music Translator</h2>
 
