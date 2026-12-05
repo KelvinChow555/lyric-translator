@@ -1,8 +1,8 @@
 import "./page.css";
 import { cookies } from "next/headers";
-import Translator from "./components/Translator";
+//import Translator from "./components/Translator";
 
-export default function Home() {
+export default async function Home() {
     const cookieStore = await cookies();
     const userCookie = cookieStore.get("google_user")?.value;
 
