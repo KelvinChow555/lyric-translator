@@ -61,6 +61,6 @@ export async function translateLyrics(
         return { lines: result, error: null };
     } catch {
         // deepl cant be reached
-        return { lines: [], error: "Couldn't reach DeepL, [lease try again later" };
+        return { lines: [], error: "Couldn't reach DeepL, please try again later" };
     }
 }
