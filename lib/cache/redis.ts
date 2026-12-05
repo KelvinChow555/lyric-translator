@@ -8,7 +8,7 @@ let client: RedisClientType | null = null;
 let connectPromise: Promise<RedisClientType> | null = null;
 export async function getRedisClient(): Promise<RedisClientType> {
     if(!client) {
-        client = createClient({ url: REDIS_URL });
+        client = createClient({ url: REDIS_URL, socket: { connectTimeout: 2000, reconnectStrategy: false } }); //if Redis is down, fail after 2s instead of retrying forever
         client.on("error", (err) => {
             console.error("Redis error:", err);
         });

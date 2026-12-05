@@ -32,7 +32,7 @@ export default function SongSearch() {
     }, [q]);
 
     // null means "don't fetch", so short searches never hit the api
-    const url = searchText.length >= 2 ? `/api/searchSongs?q=${encodeURIComponent(searchText)}` : null;
+    const url = searchText.length >= 2 ? `/api/songSearch?q=${encodeURIComponent(searchText)}` : null;
     const { data, error, isLoading } = useSWR<Song[]>(url, fetcher);
 
     return (

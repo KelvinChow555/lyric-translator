@@ -15,7 +15,7 @@ export function ProfileSignUpForm({initialValue, isNew=false, onSaved}:{initialV
         if(res.ok){
             onSaved();
         }else{
-            setError("Something went wrong");
+            setError((await res.json()).error ?? "Something went wrong"); //show the message the route sent back
         }
     }
     return(
@@ -31,7 +31,7 @@ export function ProfileSignUpForm({initialValue, isNew=false, onSaved}:{initialV
             <div>
                 <label>
                     Bio
-                    <textarea value = {values.bios} onChange={(e) => setValues({ ...values, bios: e.target.value })} />
+                    <textarea maxLength={280} value = {values.bios} onChange={(e) => setValues({ ...values, bios: e.target.value })} />
                 </label>
             </div>
             {error && <p>{error}</p>}

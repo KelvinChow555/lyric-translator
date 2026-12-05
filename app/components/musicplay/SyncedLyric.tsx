@@ -20,7 +20,7 @@ export function SyncedLyrics({ lines, activeLine, onEditLine }: Props) {
         // the textarea borderless so the translation looks like normal text you can click into and edit.
         <ul>
             {lines.map((line, i) => (
-                <li key={i} ref={(el) => { rows.current[i] = el}}>
+                <li key={i} ref={(el) => { rows.current[i] = el}} style={i === activeLine ? { background: "yellow" } : undefined}>
                     <p>{line.original || "♪"}</p>
                     {onEditLine ? ( <textarea rows={1} value={line.translated} onChange={(e) => onEditLine(i, e.target.value)} /> ) : ( <p>{line.translated}</p> )}
                 </li>

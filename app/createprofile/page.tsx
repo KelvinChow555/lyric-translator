@@ -1,13 +1,13 @@
 //done by Qifan Zhou, page to create user profile
 "use client"
 import{ProfileSignUpForm} from "@/app/components/profile/ProfileSignUpForm";
-import{useRouter} from "next/navigation";
 export default function CreateProfilePage() {
-    const router = useRouter();
     return(
         <main>
             <h1>Create Your Profile Here</h1>
-            <ProfileSignUpForm isNew initialValue={{username:"", bios:""}} onSaved={()=>router.push("/")}/>
+            {/* full page load instead of router.push: router.push kept an old copy of /profile that still sent you back here */}
+            {/* eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full page load is the point here */}
+            <ProfileSignUpForm isNew initialValue={{username:"", bios:""}} onSaved={()=>{window.location.href = "/";}}/>
         </main>
     );
 }

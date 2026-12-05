@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AuthenticatedNav from "./components/AuthenticatedNav";
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <AuthenticatedNav />
+        {/* the nav reads the login cookie, so it has to sit inside Suspense or `next build` fails (cacheComponents) */}
+        <Suspense fallback={null}>
+          <AuthenticatedNav />
+        </Suspense>
         {children}
       </body>
     </html>

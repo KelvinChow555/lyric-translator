@@ -8,7 +8,7 @@
 import { useState } from "react";
 import styled from "styled-components";
 import LanguageSelect from "./LanguageSelect";
-import { translateLyrics } from "../../lib/translate/translate";
+import { translateLyrics } from "../lib/translate";
 
 // styling the outer box that holds the whole translator
 const Wrapper = styled.section`
@@ -50,7 +50,8 @@ const Column = styled.div`
 `;
 
 // creating the component, receiving the lyrics as one string from the parent
-export default function LyricTranslator(props: { lyrics: string }) {
+// onTranslated is optional: the home page passes it so the synced player shows the translation
+export default function LyricTranslator(props: { lyrics: string; onTranslated?: (lines: string[], targetLang: string) => void }) {
     // storing the language chosen in the dropdown (spanish by default)
     const [targetLang, setTargetLang] = useState("ES");
     // storing the translated lines returned by deepl
@@ -73,6 +74,8 @@ export default function LyricTranslator(props: { lyrics: string }) {
         // saving the translated lines and any error that came back
         setTranslated(result.lines);
         setError(result.error);
+        // giving the translated lines to the parent (same order and count as the original lines)
+        if (!result.error) props.onTranslated?.(result.lines, targetLang);
         // turning the loading state off
         setLoading(false);
     }
@@ -91,7 +94,8 @@ export default function LyricTranslator(props: { lyrics: string }) {
             {error && <p>{error}</p>}
 
             {/* showing the side by side view after a successful translation */}
-            {translated.length > 0 && (
+            {/* when the parent shows the lyrics itself (the synced player), skip these columns */}
+            {translated.length > 0 && !props.onTranslated && (
                 <Columns>
                     {/* displaying the original lyrics in the left column one paragraph per line */}
                     <Column>

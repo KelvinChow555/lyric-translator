@@ -1,6 +1,7 @@
 import "./page.css";
 import { cookies } from "next/headers";
-import LyricTranslator from "@/app/components/LyricTranslator";
+import SongSearch from "@/app/components/SongSearch";
+export const instant = false; //reads the login cookie, same as the profile page (or `next build` fails)
 //import Translator from "./components/Translator";
 
 export default async function Home() {
@@ -25,7 +26,7 @@ export default async function Home() {
     //if logged in, show the translator home page
     return (
         <main className="home-page">
-            <LyricTranslator/>
+            <SongSearch/>
         </main>
     );
 }

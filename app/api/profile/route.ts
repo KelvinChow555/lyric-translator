@@ -21,7 +21,7 @@ export async function POST(req: Request) {//create profile
     const res = await profile.insertOne({
         userid: user.id,
         username: name,
-        bios: String(bios ?? "").slice(0, 201)
+        bios: String(bios ?? "").slice(0, 280)
     });
     if (!res.acknowledged) {
         throw new Error("Failed to create user");

@@ -2,7 +2,7 @@
 "use client" //song play must run in client side since the audio goes out at the client computer
 import { useEffect, useState } from "react";
 import { useJukebox } from "react-youtube-jukebox";
-import {SyncedLyrics} from "@/components/musicplay/SyncedLyric";
+import {SyncedLyrics} from "@/app/components/musicplay/SyncedLyric";
 import { formatTime, type Line, findActiveLine} from "@/lib/lyric/lrc";
 import { findVideoId } from "@/app/api/audio/music";
 import styled from "styled-components";

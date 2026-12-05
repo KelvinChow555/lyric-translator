@@ -2,8 +2,7 @@
 "use client"
 import{useState} from "react";
 import{useRouter} from "next/navigation";
-//import{authClient} from "@"
-import{ProfileSignUpForm, type ProfileSignUpFormProps} from "@/components/profile/ProfileSignUpForm";
+import{ProfileSignUpForm, type ProfileSignUpFormProps} from "@/app/components/profile/ProfileSignUpForm";
 export function ProfileComponent({ profile }: { profile: ProfileSignUpFormProps & { avatarUrl: string | null } }) {
     const router = useRouter();
     const [editing, setEditing] = useState(false);
@@ -24,13 +23,6 @@ export function ProfileComponent({ profile }: { profile: ProfileSignUpFormProps 
             <h1>{profile.username}</h1>
             {profile.bios && <p>{profile.bios}</p>}
             <button onClick={() => setEditing(true)}>Edit</button>
-            <button onClick={async () => {
-                    await authClient.signOut();
-                    router.push("/");
-                }}
-            >
-                Sign out
-            </button>
         </div>
     );
 }
