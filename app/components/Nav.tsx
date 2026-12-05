@@ -3,7 +3,6 @@
 import Link from "next/link";
 import styled from "styled-components";
 import { usePathname } from "next/navigation";
-import { useRouter } from "next/navigation";
 
 //main nav bar styling
 const Navigation = styled.nav`
@@ -59,13 +58,13 @@ const LogoutButton = styled.button`
 
 export default function Nav() {
     const pathname = usePathname();
-    const router = useRouter();
     //get current url path to determine which nav links are active
     //provide nav methods for redirecting after logout
     async function handleLogout() {
         await fetch("/api/auth/logout");
-        router.replace("/");
-        router.refresh();
+        //full page load so the layout re-reads the cookie (router.replace + refresh left the nav bar showing after logging out from /profile)
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full page load is the point here
+        window.location.href = "/";
     }
     //log user out and delete user cookies
     //redirect user to homepage and refresh so next.js checks updated login cookie
