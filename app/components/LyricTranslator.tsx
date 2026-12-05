@@ -8,7 +8,7 @@
 import { useState } from "react";
 import styled from "styled-components";
 import LanguageSelect from "./LanguageSelect";
-import { translateLyrics } from "../lib/translate";
+import { translateLyrics } from "../../lib/translate/translate";
 
 // styling the outer box that holds the whole translator
 const Wrapper = styled.section`
