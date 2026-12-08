@@ -1,6 +1,6 @@
 "use server" //This is done by Qifan Zhou, the purpose is to fetch videoid and video from youtube api
 import{cacheGet, cacheSet} from "@/lib/cache/redis";
-import {seconds} from "@/app/api/audio/second";
+import {seconds} from "@/lib/youtube/second";
 export async function findVideoId(artist:string, track:string, duration: number): Promise<string | null> {
     const api = process.env.YOUTUBE_API_URL;
     const key = process.env.YOUTUBE_API_KEY; //api use to play audio

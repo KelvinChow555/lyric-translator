@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { Song } from "@/app/interfaces/Song";
+import { Song } from "@/types";
 
 const BASE = "https://lrclib.net/api";
 const HEADERS = { "User-Agent": "SongTranslator v0.1 (https://github.com/CS303-Final-Project-)" };

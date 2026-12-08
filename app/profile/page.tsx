@@ -3,10 +3,11 @@
 //Ignacio Fernandez Weiss: saved translations (Library)
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import "./profile.css";
-import Library from "@/app/components/Library";
-import getCollection, {PROFILES_COLLECTION} from "@/lib/databse/db"; //Qifan Zhou
+import Library from "@/app/components/library/Library";
+import getCollection, {PROFILES_COLLECTION} from "@/lib/database/db"; //Qifan Zhou
 import {ProfileComponent} from "@/app/components/profile/ProfileComponent"; //Qifan Zhou
+import { Page } from "@/app/styles/shared";
+import { ProfileCard, AccountHeader, Avatar, Email, Footer, SuccessText, LogoutLink } from "./styles";
 export const instant = false;
 
 export default async function Profile() {
@@ -31,28 +32,30 @@ export default async function Profile() {
 
     //simple display of user info
     return (
-        <main className = "profile-page">
-            <div className = "profile-card">
-                <h1 className = "profile-name">Welcome, {user.name}!</h1>
+        <Page>
+            <ProfileCard>
+                <AccountHeader>
+                    <Avatar
+                        src = {user.picture}
+                        alt = "Profile picture"
+                    />
 
-                <img
-                    src = {user.picture}
-                    alt = "Profile picture"
-                    width = "100"
-                    className = "profile-image"
-                />
+                    <h1>Welcome, {user.name}!</h1>
 
-                <p className = "profile-email">Email: {user.email}</p>
+                    <Email>Email: {user.email}</Email>
+                </AccountHeader>
                 {/* Qifan Zhou: username, bio and the edit button (the picture is already shown above) */}
                 <ProfileComponent profile={{username: profile.username, bios: profile.bios, avatarUrl: null}}/>
                 <Library />
 
-                <h2 className = "profile-title">Music Translator</h2>
+                <Footer>
+                    <h2>Music Translator</h2>
 
-                <p className = "profile-success">You are successfully logged in!</p>
+                    <SuccessText>You are successfully logged in!</SuccessText>
 
-                <a href="/api/auth/logout" className = "logout-button">Logout</a>
-            </div>
-        </main>
+                    <LogoutLink href="/api/auth/logout">Logout</LogoutLink>
+                </Footer>
+            </ProfileCard>
+        </Page>
     );
 }

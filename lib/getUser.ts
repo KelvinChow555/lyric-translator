@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { GoogleUser } from "@/app/interfaces/SavedSong";
+import { GoogleUser } from "@/types";
 
 // logged in user from the google_user cookie, or null if not logged in
 export default async function getUser(): Promise<GoogleUser | null> {

@@ -1,6 +1,6 @@
-import "./page.css";
 import { cookies } from "next/headers";
-import Translator from "./components/Translator";
+import Translator from "@/app/components/translate/Translator";
+import { Page, CenteredPage, SmallCard, ButtonLink, Muted } from "@/app/styles/shared";
 export const instant = false; //reads the login cookie, same as the profile page (or `next build` fails)
 
 export default async function Home() {
@@ -10,22 +10,22 @@ export default async function Home() {
     //if user is noy logged in, show the login page
     if (!userCookie) {
         return (
-            <main className="home-page">
-                <div className="home-card">
+            <CenteredPage>
+                <SmallCard>
                     <h1>Music Translator</h1>
 
-                    <p>Translate your favorite songs into different languages.</p>
+                    <Muted>Translate your favorite songs into different languages.</Muted>
 
-                    <a href="/api/auth/login" className="login-button">Login with Google</a>
-                </div>
-            </main>
+                    <ButtonLink href="/api/auth/login">Login with Google</ButtonLink>
+                </SmallCard>
+            </CenteredPage>
         );
     }
 
     //if logged in, show the translator home page
     return (
-        <main className="home-page">
+        <Page>
             <Translator/>
-        </main>
+        </Page>
     );
 }

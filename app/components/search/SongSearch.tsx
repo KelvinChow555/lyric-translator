@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import styled from "styled-components";
-import { Song } from "@/app/interfaces/Song";
+import { Song } from "@/types";
 
 
 // how swr fetches: call the url, throw if it failed, return the json
@@ -16,15 +16,64 @@ const fetcher = async (url: string) => {
     return res.json();
 };
 
-//dummy styking to show search
+//search box
 const SearchInput = styled.input`
     width: 100%;
     padding: 12px 16px;
-    font-size: 16px;
+    font-size: 17px;
     border: 2px solid #2f3e46;
     border-radius: 8px;
     background-color: #ffffff;
     color: #2f3e46;
+`;
+
+//"Searching...", "No songs found", errors
+const Status = styled.p`
+    margin: 12px 0 0;
+    color: #5f6f6a;
+`;
+
+//results under the box, one row each
+const ResultList = styled.ul`
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 1px solid #cad2c5;
+    border-radius: 8px;
+    overflow: hidden;
+
+    &:empty {
+        display: none;
+    }
+`;
+
+const ResultButton = styled.button`
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid #cad2c5;
+    border-radius: 0;
+    background: #ffffff;
+    color: #5f6f6a;
+    font-weight: normal;
+    text-align: left;
+
+    li:last-child & {
+        border-bottom: none;
+    }
+    &:hover:not(:disabled) {
+        background: #e7ede5;
+    }
+    strong {
+        color: #2f3e46;
+        font-weight: 600;
+    }
+`;
+
+const SyncedTag = styled.span`
+    font-size: 13px;
+    color: #52796f;
 `;
 
 export default function SongSearch({ onSelect }: { onSelect?: (song: Song) => void }) {
@@ -65,22 +114,22 @@ export default function SongSearch({ onSelect }: { onSelect?: (song: Song) => vo
         <section>
             <SearchInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a song or artist" />
 
-            {isLoading && <p>Searching...</p>}
-            {error && <p>Something went wrong</p>}
-            {data && data.length === 0 && <p>No songs found</p>}
-            {loadingLyrics && <p>Loading lyrics...</p>}
-            {lyricsError && <p>{lyricsError}</p>}
+            {isLoading && <Status>Searching...</Status>}
+            {error && <Status>Something went wrong</Status>}
+            {data && data.length === 0 && <Status>No songs found</Status>}
+            {loadingLyrics && <Status>Loading lyrics...</Status>}
+            {lyricsError && <Status>{lyricsError}</Status>}
 
-            <ul>
+            <ResultList>
                 {url &&
                     data?.map((song) => (
                         <li key={song.id}>
-                            <button type="button" onClick={() => handleClick(song)}>
-                                {song.title} by {song.artist} {song.synced && <span>(synced)</span>}
-                            </button>
+                            <ResultButton type="button" onClick={() => handleClick(song)}>
+                                <strong>{song.title}</strong> by {song.artist} {song.synced && <SyncedTag>(synced)</SyncedTag>}
+                            </ResultButton>
                         </li>
                     ))}
-            </ul>
+            </ResultList>
         </section>
     );
 }

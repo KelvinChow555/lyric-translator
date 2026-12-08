@@ -10,6 +10,8 @@ const Navigation = styled.nav`
     padding: 18px 5%;
     background-color: #2f3e46;
     display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     justify-content: space-between;
     align-items: center;
 `;
@@ -20,6 +22,10 @@ const Logo = styled(Link)`
     font-size: 24px;
     font-weight: bold;
     text-decoration: none;
+
+    @media (max-width: 480px) {
+        font-size: 20px;
+    }
 `;
 
 //container for nav links
@@ -48,6 +54,8 @@ const LogoutButton = styled.button`
     font-size: 16px;
     background: none;
     border: none;
+    padding: 0;
+    font-weight: normal;
     cursor: pointer;
     opacity: 0.7;
 

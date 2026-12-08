@@ -1,6 +1,34 @@
 //Done by Qifan Zhou, form where user use to sign up
 "use client"
 import{useState} from "react";
+import styled from "styled-components";
+
+//labels sit above their boxes, everything left-aligned and full width
+const Form = styled.form`
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-weight: 500;
+    }
+    textarea {
+        min-height: 96px;
+        resize: vertical;
+    }
+`;
+const ErrorText = styled.p`
+    color: #a4363b;
+    margin: 0;
+`;
+const SubmitButton = styled.button`
+    align-self: flex-start;
+`;
+
 export type ProfileSignUpFormProps = {username: string, bios?: string};
 export function ProfileSignUpForm({initialValue, isNew=false, onSaved}:{initialValue:ProfileSignUpFormProps; isNew?:boolean; onSaved:()=>void}){
     const[values, setValues]=useState(initialValue);
@@ -19,23 +47,19 @@ export function ProfileSignUpForm({initialValue, isNew=false, onSaved}:{initialV
         }
     }
     return(
-        <form onSubmit={submit}>
+        <Form onSubmit={submit}>
             {isNew &&(
-                <div>
-                    <label>
-                        Username
-                        <input value={values.username} onChange={(e) => setValues({ ...values, username: e.target.value.toLowerCase() })} />
-                    </label>
-                </div>
-            )}
-            <div>
                 <label>
-                    Bio
-                    <textarea maxLength={280} value = {values.bios} onChange={(e) => setValues({ ...values, bios: e.target.value })} />
+                    Username
+                    <input value={values.username} onChange={(e) => setValues({ ...values, username: e.target.value.toLowerCase() })} />
                 </label>
-            </div>
-            {error && <p>{error}</p>}
-            <button disabled = {saving}>{saving?"Saving":isNew?"Create Profile": "Save"}</button>
-        </form>
+            )}
+            <label>
+                Bio
+                <textarea maxLength={280} value = {values.bios} onChange={(e) => setValues({ ...values, bios: e.target.value })} />
+            </label>
+            {error && <ErrorText>{error}</ErrorText>}
+            <SubmitButton disabled = {saving}>{saving?"Saving":isNew?"Create Profile": "Save"}</SubmitButton>
+        </Form>
     )
 }

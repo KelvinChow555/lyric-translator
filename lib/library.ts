@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
 import getCollection, { LIBRARY_COLLECTION } from "@/lib/db";
-import { SavedSong, SongInput } from "@/app/interfaces/SavedSong";
+import { SavedSong, SongInput } from "@/types";
 
 // read: all songs saved by this user, newest first
 export async function getSongs(userId: string): Promise<SavedSong[]> {

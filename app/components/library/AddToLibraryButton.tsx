@@ -1,11 +1,7 @@
 "use client";
 
-import { SavedSong, SongInput } from "@/app/interfaces/SavedSong";
-
-type AddToLibraryButtonProps = {
-    song: SongInput;
-    onAdded?: (song: SavedSong) => void;
-};
+import { SavedSong } from "@/types";
+import {AddToLibraryButtonProps} from "@/types";
 
 // button that saves a translation, the translation page can use it after translating
 export default function AddToLibraryButton({ song, onAdded }: AddToLibraryButtonProps) {

@@ -1,5 +1,5 @@
 //This is done by Qifan Zhou, this put profile data into mongo and also handle update
-import getCollection, {PROFILES_COLLECTION} from "@/lib/databse/db";
+import getCollection, {PROFILES_COLLECTION} from "@/lib/database/db";
 import { getUser, notSignedIn } from "@/lib/userprofile/session";
 export async function POST(req: Request) {//create profile
     const user = await getUser();

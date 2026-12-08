@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useJukebox } from "react-youtube-jukebox";
 import {SyncedLyrics} from "@/app/components/musicplay/SyncedLyric";
 import { formatTime, type Line, findActiveLine} from "@/lib/lyric/lrc";
-import { findVideoId } from "@/app/api/audio/music";
+import { findVideoId } from "@/lib/youtube/music";
 import styled from "styled-components";
+//play controls stay at the top of the screen while the lyrics scroll under them
 const ControlBar = styled.div`
   position: sticky;
   top: 0;
@@ -14,12 +15,43 @@ const ControlBar = styled.div`
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  padding: 12px 0;
-  background: white;
-  border-bottom: 1px solid #ddd;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  border: 1px solid #cad2c5;
+  border-radius: 10px;
   input[type="range"] {
     flex: 1;
     min-width: 160px;
+    padding: 0;
+    border: none;
+    accent-color: #52796f;
+  }
+`;
+const PlayButton = styled.button`
+  min-width: 80px;
+`;
+//times line up as they change (all digits the same width)
+const Time = styled.span`
+  font-variant-numeric: tabular-nums;
+  color: #5f6f6a;
+  font-size: 14px;
+`;
+//the "Lyrics timing −0.5s 0s +0.5s" group
+const TimingGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #5f6f6a;
+  button {
+    padding: 4px 10px;
+    background: transparent;
+    color: #354f52;
+  }
+  button:hover:not(:disabled) {
+    background: #e7ede5;
+    border-color: #52796f;
   }
 `;
 const HiddenPlayer = styled.div`
@@ -29,6 +61,9 @@ const HiddenPlayer = styled.div`
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
+`;
+const ErrorText = styled.p`
+  color: #a4363b;
 `;
 
 type Props = {
@@ -79,10 +114,10 @@ export function SongPlayer({ track,lines, savedVideoId = null, savedOffset = 0, 
     return (
         <div>
             <ControlBar>
-                <button onClick={togglePlay} disabled={!videoId}>
+                <PlayButton onClick={togglePlay} disabled={!videoId}>
                     {isPlaying ? "Pause" : "Play"}
-                </button>
-                <span>{formatTime(currentTime)}</span>
+                </PlayButton>
+                <Time>{formatTime(currentTime)}</Time>
                 <input
                     type="range"
                     aria-label="Seek"
@@ -93,14 +128,16 @@ export function SongPlayer({ track,lines, savedVideoId = null, savedOffset = 0, 
                     onChange={(e) => seek(Number(e.target.value))}
                     disabled={!videoId}
                 />
-                <span>{formatTime(track.duration)}</span>
-                <span>Lyrics timing</span>
-                <button onClick={() => changeOffset(-0.5)}>−0.5s</button>
-                <span>{offset}s</span>
-                <button onClick={() => changeOffset(0.5)}>+0.5s</button>
+                <Time>{formatTime(track.duration)}</Time>
+                <TimingGroup>
+                    <span>Lyrics timing</span>
+                    <button onClick={() => changeOffset(-0.5)}>−0.5s</button>
+                    <Time>{offset}s</Time>
+                    <button onClick={() => changeOffset(0.5)}>+0.5s</button>
+                </TimingGroup>
             </ControlBar>
             <HiddenPlayer ref={playerMountRef} />
-            {error && <p>{error}</p>}
+            {error && <ErrorText>{error}</ErrorText>}
             <SyncedLyrics
                 lines={lines}
                 activeLine={findActiveLine(lines, currentTime - offset)} // lyric time = song time minus the offset

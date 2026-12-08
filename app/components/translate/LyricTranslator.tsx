@@ -8,45 +8,44 @@
 import { useState } from "react";
 import styled from "styled-components";
 import LanguageSelect from "./LanguageSelect";
-import { translateLyrics } from "../lib/translate";
+import { translateLyrics } from "@/lib/translate";
 
-// styling the outer box that holds the whole translator
+// styling the outer box that holds the whole translator: language, button and any error in one row
 const Wrapper = styled.section`
-    width: 80vw;
-    margin: 3% auto;
-    padding: 2%;
-    background-color: #f5f1ea;
-    border: 2px #2f3e46 solid;
-    color: #2f3e46;
-    font: calc(2px + 1vw) Georgia, serif;
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
 `;
 
-// styling the translate button
+// styling the translate button (colors come from the global button style)
 const Button = styled.button`
-    padding: 1% 3%;
-    margin: 0% 1%;
-    font: calc(2px + 1vw) Georgia, serif;
-    background-color: #2f3e46;
-    color: #ffffff;
-    border: 2px #2f3e46 solid;
+    padding: 9px 20px;
+`;
+
+// styling the error message
+const ErrorText = styled.p`
+    flex-basis: 100%;
+    margin: 0;
+    color: #a4363b;
 `;
 
 // styling the row that places the original and translated lyrics next to each other
 const Columns = styled.div`
+    flex-basis: 100%;
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    margin: 3% 0% 0%;
-    text-align: left;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
 `;
 
 // styling one column of lyrics
 const Column = styled.div`
-    width: 45%;
-    padding: 2%;
+    flex: 1 1 280px;
+    padding: 16px;
     background-color: #ffffff;
-    border: 1px #cad2c5 solid;
+    border: 1px solid #cad2c5;
+    border-radius: 8px;
 `;
 
 // creating the component, receiving the lyrics as one string from the parent
@@ -91,7 +90,7 @@ export default function LyricTranslator(props: { lyrics: string; onTranslated?: 
                 {loading ? "Translating..." : "Translate"}
             </Button>
 
-            {error && <p>{error}</p>}
+            {error && <ErrorText>{error}</ErrorText>}
 
             {/* showing the side by side view after a successful translation */}
             {/* when the parent shows the lyrics itself (the synced player), skip these columns */}
