@@ -1,3 +1,4 @@
+//sherman
 import { cookies } from "next/headers";
 import Translator from "@/app/components/translate/Translator";
 import { Page, CenteredPage, SmallCard, ButtonLink, Muted } from "@/app/styles/shared";
