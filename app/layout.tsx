@@ -31,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AuthenticatedNav />
         </Suspense>
         {children}
+        <footer className={geistSans.className}> ©CS303 Final Project. All rights reserved.</footer>
       </body>
     </html>
   );
