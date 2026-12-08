@@ -8,10 +8,12 @@ import getCollection, {PROFILES_COLLECTION} from "@/lib/database/db"; //Qifan Zh
 import {ProfileComponent} from "@/app/components/profile/ProfileComponent"; //Qifan Zhou
 import { Page } from "@/app/styles/shared";
 import { ProfileCard, AccountHeader, Avatar, Email, Footer, SuccessText, LogoutLink } from "./styles";
+import { connection } from "next/server";
 export const instant = false;
 
 export default async function Profile() {
     //reads the cookies
+    await connection();
     const cookieStore = await cookies();
     const userCookie = cookieStore.get('google_user')?.value;
 
