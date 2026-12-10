@@ -11,6 +11,8 @@ const GlobalStyle = createGlobalStyle`
     body {
         margin: 0;
         min-height: 100vh;
+        display: flex;         
+        flex-direction: column; 
         background: #f3f6f2;
         color: #2f3e46;
         font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -63,6 +65,12 @@ const GlobalStyle = createGlobalStyle`
     :focus-visible {
         outline: 2px solid #52796f;
         outline-offset: 2px;
+    }
+
+    footer {
+        margin-top: auto;
+        padding: 16px;
+        text-align: center;
     }
 
     @media (prefers-reduced-motion: reduce) {

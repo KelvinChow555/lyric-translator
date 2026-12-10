@@ -1,4 +1,6 @@
 
+//sanj
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -46,7 +48,7 @@ const ResultList = styled.ul`
         display: none;
     }
 `;
-
+//styling for search results
 const ResultButton = styled.button`
     display: block;
     width: 100%;
@@ -79,8 +81,8 @@ const SyncedTag = styled.span`
 export default function SongSearch({ onSelect }: { onSelect?: (song: Song) => void }) {
     const [q, setQ] = useState(""); // what's typed right now
     const [searchText, setSearchText] = useState(""); // what we actually search for
-    const [loadingLyrics, setLoadingLyrics] = useState(false);
-    const [lyricsError, setLyricsError] = useState("");
+    const [loadingLyrics, setLoadingLyrics] = useState(false);  //true while clicked song's lyrics are loading
+    const [lyricsError, setLyricsError] = useState("");  //error message for lyrics that fail to load
 
     // copy q into searchText 300ms after the user stops typing
     useEffect(() => {
@@ -97,16 +99,16 @@ export default function SongSearch({ onSelect }: { onSelect?: (song: Song) => vo
         setLoadingLyrics(true);
         setLyricsError("");
         try {
-            const res = await fetch(`/api/songLyrics?id=${picked.id}`);
+            const res = await fetch(`/api/songLyrics?id=${picked.id}`);  //asks our route for the song's lyrics
             if (!res.ok) {
                 throw new Error();
             }
             const fullSong: Song = await res.json();
-            onSelect?.(fullSong);
+            onSelect?.(fullSong);       //picked song is sent to translator
         } catch {
             setLyricsError("Could not load the lyrics");
         } finally {
-            setLoadingLyrics(false);
+            setLoadingLyrics(false);        //runs either way and stops showing error message
         }
     }
 

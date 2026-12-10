@@ -3,6 +3,7 @@ import styled from "styled-components";
 
 // normal page: one centered column
 export const Page = styled.main`
+    width: 100%;
     max-width: 880px;
     margin: 0 auto;
     padding: 32px 16px 64px;
