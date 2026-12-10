@@ -13,7 +13,8 @@ export async function GET() {
     try {
         const songs = await getSongs(user.id);
         return Response.json(songs);
-    } catch {
+    } catch (e) {
+        console.log(e);
         return Response.json({ error: "Could not load your library" }, { status: 500 });
     }
 }
@@ -25,7 +26,13 @@ export async function POST(request: Request) {
         return Response.json({ error: "Not logged in" }, { status: 401 });
     }
 
-    const body = await request.json().catch(() => ({}));
+    let body;
+    try {
+        body = await request.json();
+    } catch (e) {
+        console.log(e);
+        return Response.json({ error: "Missing fields" }, { status: 400 });
+    }
 
     if (!body.title || !body.artist || !body.originalLyrics || !body.translatedLyrics || !body.targetLanguage) {
         return Response.json({ error: "Missing fields" }, { status: 400 });
@@ -34,7 +41,8 @@ export async function POST(request: Request) {
     try {
         const song = await addSong(user.id, body);
         return Response.json(song, { status: 201 });
-    } catch {
+    } catch (e) {
+        console.log(e);
         return Response.json({ error: "Could not save the song" }, { status: 500 });
     }
 }
@@ -59,7 +67,8 @@ export async function DELETE(request: Request) {
         }
 
         return Response.json({ deleted: true });
-    } catch {
+    } catch (e) {
+        console.log(e);
         return Response.json({ error: "Could not delete the song" }, { status: 500 });
     }
 }
