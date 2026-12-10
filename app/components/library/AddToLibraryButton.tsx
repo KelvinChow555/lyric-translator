@@ -1,9 +1,9 @@
+//Ignacio Fernandez ifw@bu.edu
 "use client";
 
-import { SavedSong } from "@/types";
-import {AddToLibraryButtonProps} from "@/types";
+import { SavedSong, AddToLibraryButtonProps } from "@/types";
 
-// button that saves a translation, the translation page can use it after translating
+// add to library button
 export default function AddToLibraryButton({ song, onAdded }: AddToLibraryButtonProps) {
     async function handleClick() {
         const res = await fetch("/api/library", {
@@ -14,7 +14,7 @@ export default function AddToLibraryButton({ song, onAdded }: AddToLibraryButton
 
         if (res.ok) {
             const saved: SavedSong = await res.json();
-            onAdded?.(saved);
+            onAdded(saved);
         }
     }
 

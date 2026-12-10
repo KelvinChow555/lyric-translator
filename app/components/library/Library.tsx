@@ -1,10 +1,10 @@
+//Ignacio Fernandez ifw@bu.edu
 "use client";
 
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { SavedSong } from "@/types";
 
-// "Loading...", "No translated songs yet", errors
 const Status = styled.p`
     color: #5f6f6a;
 `;
@@ -18,7 +18,6 @@ const List = styled.ul`
     gap: 8px;
 `;
 
-// one saved song: title button and delete on one line, the lyrics open underneath
 const Item = styled.li`
     display: flex;
     flex-wrap: wrap;
@@ -54,7 +53,6 @@ const DeleteButton = styled.button`
     }
 `;
 
-// original and translation next to each other (stacked on a phone)
 const Lyrics = styled.div`
     flex-basis: 100%;
     display: grid;
@@ -62,7 +60,7 @@ const Lyrics = styled.div`
     gap: 12px;
     padding: 4px 10px 10px;
 
-    pre {
+    p {
         margin: 0;
         padding: 12px;
         background: #f3f6f2;
@@ -73,14 +71,14 @@ const Lyrics = styled.div`
     }
 `;
 
-// the user's saved translations on the profile page
+// library on profile page
 export default function Library() {
     const [songs, setSongs] = useState<SavedSong[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [openId, setOpenId] = useState<string | null>(null);
 
-    // load the songs once when the component mounts
+    // load songs
     useEffect(() => {
         fetch("/api/library")
             .then((res) => res.json())
@@ -90,9 +88,12 @@ export default function Library() {
                 } else {
                     setError("Could not load your library");
                 }
+                setLoading(false);
             })
-            .catch(() => setError("Could not load your library"))
-            .finally(() => setLoading(false));
+            .catch(() => {
+                setError("Could not load your library");
+                setLoading(false);
+            });
     }, []);
 
     async function handleDelete(id: string) {
@@ -121,8 +122,8 @@ export default function Library() {
 
                         {openId === song.id && (
                             <Lyrics>
-                                <pre>{song.originalLyrics}</pre>
-                                <pre>{song.translatedLyrics}</pre>
+                                <p>{song.originalLyrics}</p>
+                                <p>{song.translatedLyrics}</p>
                             </Lyrics>
                         )}
                     </Item>

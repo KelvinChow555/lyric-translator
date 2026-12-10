@@ -1,13 +1,13 @@
+//Ignacio Fernandez ifw@bu.edu
 import { ObjectId } from "mongodb";
-import getCollection, { LIBRARY_COLLECTION } from "@/lib/db";
+import getCollection, { LIBRARY_COLLECTION } from "@/lib/database/db";
 import { SavedSong, SongInput } from "@/types";
 
-// read: all songs saved by this user, newest first
+// get songs for user
 export async function getSongs(userId: string): Promise<SavedSong[]> {
     const collection = await getCollection(LIBRARY_COLLECTION);
     const docs = await collection.find({ userId: userId }).sort({ createdAt: -1 }).toArray();
 
-    // mongodb uses _id, the app uses id
     return docs.map((doc) => ({
         id: doc._id.toString(),
         userId: doc.userId,
@@ -20,7 +20,7 @@ export async function getSongs(userId: string): Promise<SavedSong[]> {
     }));
 }
 
-// create: save one translation for this user
+// save song
 export async function addSong(userId: string, song: SongInput): Promise<SavedSong> {
     const collection = await getCollection(LIBRARY_COLLECTION);
     const newSong = {
@@ -37,7 +37,7 @@ export async function addSong(userId: string, song: SongInput): Promise<SavedSon
     return { id: result.insertedId.toString(), ...newSong };
 }
 
-// delete: filtering by user id means users can only delete their own songs
+// delete song
 export async function deleteSong(userId: string, id: string): Promise<boolean> {
     const collection = await getCollection(LIBRARY_COLLECTION);
     const result = await collection.deleteOne({ _id: new ObjectId(id), userId: userId });

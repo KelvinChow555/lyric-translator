@@ -51,7 +51,8 @@ export type GoogleUser = {
     email: string;
     picture: string;
 };
+// Ignacio: add to library button props
 export type AddToLibraryButtonProps = {
     song: SongInput;
-    onAdded?: (song: SavedSong) => void;
+    onAdded: (song: SavedSong) => void;
 };

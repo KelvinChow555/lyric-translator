@@ -5,6 +5,7 @@ if (!MONGO_URI) {
 }
 const DB_NAME = "lyric-translator";
 export const PROFILES_COLLECTION = "profiles-collection";
+export const LIBRARY_COLLECTION = "library-collection"; // Ignacio
 let client: MongoClient | null = null;
 let db: Db | null = null;
 async function connect(): Promise<Db> {
